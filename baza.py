@@ -7,19 +7,12 @@ conn=sqlite3.connect("klijent.db")
 c=conn.cursor()
 
 #Query database
+c.execute("SELECT rowid, * FROM klijenti")
 
-
-c.execute("SELECT * FROM klijenti")
-#print(c.fetchone()[0])
-#print(c.fetchmany(4))
-#print(c.fetchall())
 items=c.fetchall()
-print("Ime Prezime"+"\t"+"email")
-print("----------"+"\t"+"----------------")
-          
 
 for item in items:
-    print(item[0]+" " + item[1]+"\t"+ item[2])
+    print(item)
 
 # Potvrda naredbe
 conn.commit()
