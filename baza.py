@@ -7,8 +7,13 @@ conn=sqlite3.connect("klijent.db")
 c=conn.cursor()
 
 #Query database
-c.execute("SELECT * FROM klijenti WHERE prezime LIKE 'Pe%'")
-c.execute("SELECT * FROM KLIJENTI WHERE email LIKE '%gmail.com'")
+c.execute(""" UPDATE klijenti SET ime= 'Kruno'
+          WHERE prezime='Vitić'
+          """)
+conn.commit()
+
+c.execute("SELECT * FROM klijenti")
+
 items=c.fetchall()
 
 for item in items:
