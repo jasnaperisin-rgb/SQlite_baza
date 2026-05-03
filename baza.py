@@ -6,10 +6,8 @@ conn=sqlite3.connect("klijent.db")
 #Kreiraj kursor
 c=conn.cursor()
 
-#Query database
-c.execute(""" UPDATE klijenti SET ime= 'Kruno'
-          WHERE prezime='Vitić'
-          """)
+#Brisanje zapisa
+c.execute("DELETE from klijenti WHERE rowid=4")
 conn.commit()
 
 c.execute("SELECT * FROM klijenti")
