@@ -13,7 +13,7 @@ c.execute("SELECT rowid, * FROM klijenti ORDER BY rowid DESC")
 c.execute("SELECT rowid, * FROM klijenti ORDER BY ime")
 
 #AND/OR
-c.execute("SELECT rowid, * FROM klijenti WHERE prezime LIKE 'Mir' OR rowid=1")
+c.execute("SELECT rowid, * FROM klijenti ORDER BY rowid DESC LIMIT 2")
 
 items=c.fetchall()
 
