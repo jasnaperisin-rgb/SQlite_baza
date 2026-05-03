@@ -6,13 +6,10 @@ conn=sqlite3.connect("klijent.db")
 #Kreiraj kursor
 c=conn.cursor()
 
-#Kreiraj tablicu
-c.execute("""CREATE TABLE klijenti(
-          ime DATATYPE,
-          prezime DATATYPE,
-          email DATATYPE
-          )""")
-#c.execute ("CREATE TABLE klijenti(ime DATATYPE, prezime DATATYPE, email DATATYPE)")
+#Kreiraj prvi jednostruki zapis
+c.execute("INSERT INTO klijenti VALUES ('Pero', 'Petrić','pero@gmail.com')")
+          
+print("Komanda izvršena uspješno...")
 
 # Potvrda naredbe
 conn.commit()
