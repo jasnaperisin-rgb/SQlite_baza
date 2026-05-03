@@ -6,11 +6,14 @@ conn=sqlite3.connect("klijent.db")
 #Kreiraj kursor
 c=conn.cursor()
 
-#Brisanje zapisa
-c.execute("DELETE from klijenti WHERE rowid=4")
-conn.commit()
+#Redosljed
 
-c.execute("SELECT * FROM klijenti")
+c.execute("SELECT rowid, * FROM klijenti ORDER BY rowid DESC")
+#c.execute("SELSCT rowid, * FROM klijenti ORDER BY rowid ASC ")
+c.execute("SELECT rowid, * FROM klijenti ORDER BY ime")
+
+#AND/OR
+c.execute("SELECT rowid, * FROM klijenti WHERE prezime LIKE 'Mir' OR rowid=1")
 
 items=c.fetchall()
 
