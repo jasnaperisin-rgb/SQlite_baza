@@ -6,13 +6,20 @@ conn=sqlite3.connect("klijent.db")
 #Kreiraj kursor
 c=conn.cursor()
 
-#Kreiraj mnogo zapisa
-zapisi=[('Mirko', 'Mirić', 'mirko@hotmail.com'), 
-        ('Ante', 'Antić', 'ante@yahoo.com'),
-        ('Hugo', 'Jurić', 'hugo@hr.hr')]
-c.executemany("INSERT INTO klijenti VALUES (?,?,?)", zapisi)
+#Query database
+
+
+c.execute("SELECT * FROM klijenti")
+#print(c.fetchone()[0])
+#print(c.fetchmany(4))
+#print(c.fetchall())
+items=c.fetchall()
+print("Ime Prezime"+"\t"+"email")
+print("----------"+"\t"+"----------------")
           
-print("Komanda izvršena uspješno...")
+
+for item in items:
+    print(item[0]+" " + item[1]+"\t"+ item[2])
 
 # Potvrda naredbe
 conn.commit()
