@@ -6,8 +6,11 @@ conn=sqlite3.connect("klijent.db")
 #Kreiraj kursor
 c=conn.cursor()
 
-#Kreiraj prvi jednostruki zapis
-c.execute("INSERT INTO klijenti VALUES ('Pero', 'Petrić','pero@gmail.com')")
+#Kreiraj mnogo zapisa
+zapisi=[('Mirko', 'Mirić', 'mirko@hotmail.com'), 
+        ('Ante', 'Antić', 'ante@yahoo.com'),
+        ('Hugo', 'Jurić', 'hugo@hr.hr')]
+c.executemany("INSERT INTO klijenti VALUES (?,?,?)", zapisi)
           
 print("Komanda izvršena uspješno...")
 
